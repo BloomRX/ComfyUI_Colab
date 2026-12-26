@@ -1,0 +1,1020 @@
+{
+  "id": "87bb30ba-8bf2-4e4e-9b85-6de61204cf5d",
+  "revision": 1,
+  "last_node_id": 18,
+  "last_link_id": 23,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "CheckpointLoaderSimple",
+      "title": "Checkpoint — WAI v17",
+      "pos": [
+        55,
+        300
+      ],
+      "size": [
+        415,
+        100
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            8,
+            16
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            3,
+            5,
+            6
+          ],
+          "slot_index": 1
+        },
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            14,
+            22
+          ],
+          "slot_index": 2
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CheckpointLoaderSimple"
+      },
+      "widgets_values": [
+        "waiIllustriousSDXL_v170.safetensors"
+      ],
+      "color": "#334356",
+      "bgcolor": "#263442"
+    },
+    {
+      "id": 2,
+      "type": "PrimitiveStringMultiline",
+      "title": "GLOBAL — estilo curto",
+      "pos": [
+        55,
+        440
+      ],
+      "size": [
+        415,
+        135
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            1
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        "masterpiece, best quality, anime illustration, clean lineart, soft shading, simple background"
+      ],
+      "color": "#433455",
+      "bgcolor": "#30243e"
+    },
+    {
+      "id": 3,
+      "type": "PrimitiveStringMultiline",
+      "title": "PERSONAGEM — edite apenas aqui",
+      "pos": [
+        55,
+        620
+      ],
+      "size": [
+        415,
+        205
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            2,
+            7
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        "1girl, adult woman, queen, silver long straight hair, gray eyes, black ornate crown, regal serious expression, black gothic armor, high collar, elegant rounded pauldrons, fitted black bodice, silver embroidery, long flared sleeves, tailored black trousers, black boots, long dark fabric panels, full body, original game character concept art"
+      ],
+      "color": "#433455",
+      "bgcolor": "#30243e"
+    },
+    {
+      "id": 4,
+      "type": "StringConcatenate",
+      "title": "Unir global + personagem antes do CLIP",
+      "pos": [
+        520,
+        440
+      ],
+      "size": [
+        365,
+        140
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "string_a",
+          "type": "STRING",
+          "link": 1,
+          "widget": {
+            "name": "string_a"
+          }
+        },
+        {
+          "name": "string_b",
+          "type": "STRING",
+          "link": 2,
+          "widget": {
+            "name": "string_b"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            4
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "StringConcatenate"
+      },
+      "widgets_values": [
+        "",
+        "",
+        ", "
+      ],
+      "color": "#433455",
+      "bgcolor": "#30243e"
+    },
+    {
+      "id": 5,
+      "type": "CLIPTextEncode",
+      "title": "POSITIVO — global + personagem",
+      "pos": [
+        520,
+        620
+      ],
+      "size": [
+        365,
+        110
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 3
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 4,
+          "widget": {
+            "name": "text"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            9
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "color": "#433455",
+      "bgcolor": "#30243e"
+    },
+    {
+      "id": 6,
+      "type": "CLIPTextEncode",
+      "title": "NEGATIVO — igual ao lote de controle",
+      "pos": [
+        55,
+        865
+      ],
+      "size": [
+        415,
+        165
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            10,
+            18
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "bad quality, worst quality, worst detail, sketch, censor, watermark, signature, logo, text, multiple views, grid, explicit, child, chibi"
+      ],
+      "color": "#433455",
+      "bgcolor": "#30243e"
+    },
+    {
+      "id": 7,
+      "type": "EmptyLatentImage",
+      "title": "Canvas comum — 768 × 1152",
+      "pos": [
+        520,
+        865
+      ],
+      "size": [
+        365,
+        120
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            11,
+            19
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EmptyLatentImage"
+      },
+      "widgets_values": [
+        768,
+        1152,
+        4
+      ],
+      "color": "#334356",
+      "bgcolor": "#263442"
+    },
+    {
+      "id": 8,
+      "type": "PrimitiveInt",
+      "title": "SEED COMUM — fixe para comparar",
+      "pos": [
+        520,
+        1050
+      ],
+      "size": [
+        365,
+        90
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            12,
+            20
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveInt"
+      },
+      "widgets_values": [
+        79808901960931,
+        "fixed"
+      ],
+      "color": "#334356",
+      "bgcolor": "#263442"
+    },
+    {
+      "id": 9,
+      "type": "Fast Groups Muter (rgthree)",
+      "title": "ESCOLHA O TESTE — GLOBAL SIM / NÃO",
+      "pos": [
+        55,
+        40
+      ],
+      "size": [
+        405,
+        134
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "OPT_CONNECTION",
+          "type": "*",
+          "links": null,
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Fast Groups Muter (rgthree)",
+        "matchColors": "",
+        "matchTitle": "^TESTE [12] —",
+        "showNav": true,
+        "showAllGraphs": false,
+        "sort": "alphanumeric",
+        "customSortAlphabet": "",
+        "toggleRestriction": "always one"
+      },
+      "widgets_values": [],
+      "color": "#295b48",
+      "bgcolor": "#203e34"
+    },
+    {
+      "id": 10,
+      "type": "Note",
+      "title": "COMO USAR",
+      "pos": [
+        520,
+        40
+      ],
+      "size": [
+        1180,
+        150
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "Edite PERSONAGEM e GLOBAL. TESTE 1 concatena global curto + personagem antes de um único CLIPTextEncode. TESTE 2 usa só o prompt da personagem. Ambos: mesma seed fixa, 20 steps, CFG 5.5, 4 imagens por Run e negativo do lote anterior. Rode um por vez. Compare as posições equivalentes do batch. Mude apenas o global neste teste; a seed pode ficar randomize depois de decidir o estilo."
+      ],
+      "color": "#454851",
+      "bgcolor": "#30343b"
+    },
+    {
+      "id": 11,
+      "type": "CLIPTextEncode",
+      "title": "POSITIVO — só personagem",
+      "pos": [
+        520,
+        760
+      ],
+      "size": [
+        365,
+        90
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 6
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 7,
+          "widget": {
+            "name": "text"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            17
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "color": "#433455",
+      "bgcolor": "#30243e"
+    },
+    {
+      "id": 12,
+      "type": "KSampler",
+      "title": "TESTE 1 — COM GLOBAL — gerar",
+      "pos": [
+        970,
+        310
+      ],
+      "size": [
+        335,
+        265
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 8
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 9
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 10
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 11
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "link": 12,
+          "widget": {
+            "name": "seed"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            13
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        79808901960931,
+        "fixed",
+        20,
+        5.5,
+        "euler_ancestral",
+        "normal",
+        1
+      ],
+      "color": "#295b48",
+      "bgcolor": "#203e34"
+    },
+    {
+      "id": 13,
+      "type": "VAEDecode",
+      "title": "TESTE 1 — COM GLOBAL — decodificar",
+      "pos": [
+        1335,
+        310
+      ],
+      "size": [
+        230,
+        85
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 13
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 14
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            15
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": [],
+      "color": "#295b48",
+      "bgcolor": "#203e34"
+    },
+    {
+      "id": 14,
+      "type": "SaveImage",
+      "title": "SALVAR TESTE 1 — COM GLOBAL",
+      "pos": [
+        1595,
+        310
+      ],
+      "size": [
+        365,
+        310
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 15
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "survivors_concept_v2/com_global"
+      ],
+      "color": "#295b48",
+      "bgcolor": "#203e34"
+    },
+    {
+      "id": 15,
+      "type": "KSampler",
+      "title": "TESTE 2 — SEM GLOBAL — gerar",
+      "pos": [
+        970,
+        735
+      ],
+      "size": [
+        335,
+        265
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 2,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 16
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 17
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 18
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 19
+        },
+        {
+          "name": "seed",
+          "type": "INT",
+          "link": 20,
+          "widget": {
+            "name": "seed"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            21
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        79808901960931,
+        "fixed",
+        20,
+        5.5,
+        "euler_ancestral",
+        "normal",
+        1
+      ],
+      "color": "#695236",
+      "bgcolor": "#463b2d"
+    },
+    {
+      "id": 16,
+      "type": "VAEDecode",
+      "title": "TESTE 2 — SEM GLOBAL — decodificar",
+      "pos": [
+        1335,
+        735
+      ],
+      "size": [
+        230,
+        85
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 2,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 21
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 22
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            23
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": [],
+      "color": "#695236",
+      "bgcolor": "#463b2d"
+    },
+    {
+      "id": 17,
+      "type": "SaveImage",
+      "title": "SALVAR TESTE 2 — SEM GLOBAL",
+      "pos": [
+        1595,
+        735
+      ],
+      "size": [
+        365,
+        310
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 2,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 23
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "survivors_concept_v2/sem_global"
+      ],
+      "color": "#695236",
+      "bgcolor": "#463b2d"
+    },
+    {
+      "id": 18,
+      "type": "Note",
+      "title": "COMPARAÇÃO",
+      "pos": [
+        970,
+        1150
+      ],
+      "size": [
+        1000,
+        150
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "Note"
+      },
+      "widgets_values": [
+        "O workflow continua sendo text2img nativo com o WAI v17; rgthree só escolhe o teste. O negativo foi mantido do lote anterior para isolar o efeito do prompt global. Se houver OOM, mude batch para 1 ou 2 e mantenha o mesmo número em ambos os testes."
+      ],
+      "color": "#454851",
+      "bgcolor": "#30343b"
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      4,
+      0,
+      "STRING"
+    ],
+    [
+      2,
+      3,
+      0,
+      4,
+      1,
+      "STRING"
+    ],
+    [
+      3,
+      1,
+      1,
+      5,
+      0,
+      "CLIP"
+    ],
+    [
+      4,
+      4,
+      0,
+      5,
+      1,
+      "STRING"
+    ],
+    [
+      5,
+      1,
+      1,
+      6,
+      0,
+      "CLIP"
+    ],
+    [
+      6,
+      1,
+      1,
+      11,
+      0,
+      "CLIP"
+    ],
+    [
+      7,
+      3,
+      0,
+      11,
+      1,
+      "STRING"
+    ],
+    [
+      8,
+      1,
+      0,
+      12,
+      0,
+      "MODEL"
+    ],
+    [
+      9,
+      5,
+      0,
+      12,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      10,
+      6,
+      0,
+      12,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      11,
+      7,
+      0,
+      12,
+      3,
+      "LATENT"
+    ],
+    [
+      12,
+      8,
+      0,
+      12,
+      4,
+      "INT"
+    ],
+    [
+      13,
+      12,
+      0,
+      13,
+      0,
+      "LATENT"
+    ],
+    [
+      14,
+      1,
+      2,
+      13,
+      1,
+      "VAE"
+    ],
+    [
+      15,
+      13,
+      0,
+      14,
+      0,
+      "IMAGE"
+    ],
+    [
+      16,
+      1,
+      0,
+      15,
+      0,
+      "MODEL"
+    ],
+    [
+      17,
+      11,
+      0,
+      15,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      18,
+      6,
+      0,
+      15,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      19,
+      7,
+      0,
+      15,
+      3,
+      "LATENT"
+    ],
+    [
+      20,
+      8,
+      0,
+      15,
+      4,
+      "INT"
+    ],
+    [
+      21,
+      15,
+      0,
+      16,
+      0,
+      "LATENT"
+    ],
+    [
+      22,
+      1,
+      2,
+      16,
+      1,
+      "VAE"
+    ],
+    [
+      23,
+      16,
+      0,
+      17,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "title": "BASE COMPARTILHADA — prompts e parâmetros",
+      "bounding": [
+        35,
+        255,
+        880,
+        920
+      ],
+      "color": "#576d89",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "title": "TESTE 1 — COM GLOBAL",
+      "bounding": [
+        950,
+        255,
+        1030,
+        390
+      ],
+      "color": "#3f8065",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "title": "TESTE 2 — SEM GLOBAL",
+      "bounding": [
+        950,
+        680,
+        1030,
+        390
+      ],
+      "color": "#866845",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.74,
+      "offset": [
+        15,
+        15
+      ]
+    }
+  },
+  "version": 0.4
+}

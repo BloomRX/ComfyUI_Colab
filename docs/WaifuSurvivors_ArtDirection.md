@@ -3,10 +3,14 @@
 ## Rode no Colab
 
 1. Abra [ComfyUI_Colab_Limpo.ipynb](https://colab.research.google.com/github/BloomRX/ComfyUI_Colab/blob/main/notebooks/ComfyUI_Colab_Limpo.ipynb) da branch main.
-2. Execute células 1–3; na célula 4 selecione os dois workflows pelo nome (`WaifuSurvivors_Concept.json` e `WaifuSurvivors_ArtDirection.json`).
+2. Execute células 1–3; na célula 4 selecione os workflows pelo nome (`WaifuSurvivors_Concept.json`, `WaifuSurvivors_Concept_Compare.json` e `WaifuSurvivors_ArtDirection.json`).
 3. Execute células 5–6. Na aba Workflows, abra o JSON atualizado. O seletor rgthree no topo permite ativar **um modo por vez**, sem atalhos.
 
-## Concept: isolar o prompt global
+## Concept original — baseline preservado
+
+`WaifuSurvivors_Concept.json` permanece exatamente como antes da v2: 8 nós nativos, prompt único, 4 imagens por run e seed randomize. É o workflow que gerou os lotes de referência. O comparativo abaixo é um arquivo independente e não substitui o original.
+
+## Concept_Compare: isolar o prompt global
 
 - TESTE 1: global curto + descrição da personagem concatenados como texto, com um único CLIPTextEncode.
 - TESTE 2: apenas descrição da personagem.
