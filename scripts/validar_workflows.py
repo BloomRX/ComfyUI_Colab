@@ -98,7 +98,8 @@ def checar_contra_servidor(d, oinfo):
     problemas = []
     for n in d.get('nodes', []):
         t = n.get('type')
-        if t in ('Note', 'MarkdownNote', 'Reroute', 'PrimitiveNode'):
+        if t in ('Note', 'MarkdownNote', 'Reroute', 'PrimitiveNode',
+                 'Fast Groups Muter (rgthree)'):  # nó virtual: existe só no frontend
             continue
         spec = oinfo.get(t)
         if spec is None:
