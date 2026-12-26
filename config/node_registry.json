@@ -512,6 +512,20 @@
         "url": "https://huggingface.co/h94/IP-Adapter/resolve/main/sdxl_models/ip-adapter-plus_sdxl_vit-h.safetensors"
       }
     ],
+    "WaifuSurvivors_ArtDirection.json": [
+      {
+        "file": "CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors",
+        "dir": "clip_vision",
+        "size": "2.53 GB",
+        "url": "https://huggingface.co/h94/IP-Adapter/resolve/main/models/image_encoder/model.safetensors"
+      },
+      {
+        "file": "ip-adapter-plus_sdxl_vit-h.safetensors",
+        "dir": "ipadapter",
+        "size": "848 MB",
+        "url": "https://huggingface.co/h94/IP-Adapter/resolve/main/sdxl_models/ip-adapter-plus_sdxl_vit-h.safetensors"
+      }
+    ],
     "WaifuSurvivors_Animate.json": [
       {
         "file": "CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors",
